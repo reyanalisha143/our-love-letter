@@ -1,0 +1,1040 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My 6 Months + 14 Days Love Letter</title>
+  <style>
+    :root {
+      --ink: #4a2634;
+      --rose: #a84f67;
+      --blush: #f8e9e9;
+      --cream: #fffaf4;
+      --gold: #c99a62;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #eadeda;
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .page {
+      position: relative;
+      width: 8.5in;
+      height: 11in;
+      margin: 18px auto;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 20%, rgba(255,255,255,.75) 0 2px, transparent 3px),
+        radial-gradient(circle at 84% 72%, rgba(255,255,255,.6) 0 2px, transparent 3px),
+        linear-gradient(145deg, #fffaf4 0%, #fbf0e8 100%);
+      background-size: 26px 26px, 34px 34px, auto;
+      box-shadow: 0 10px 35px rgba(74,38,52,.18);
+    }
+
+    .page + .page { margin-top: 0; }
+
+    .cover {
+      display: grid;
+      place-items: center;
+      background:
+        linear-gradient(rgba(77,40,50,.08), rgba(77,40,50,.08)),
+        repeating-linear-gradient(45deg, #f3dad5 0 10px, #f7e6df 10px 20px);
+    }
+
+    .envelope {
+      position: relative;
+      width: 82%;
+      height: 70%;
+      background: #f7ede2;
+      border: 2px solid #dfbfc1;
+      border-radius: 10px;
+      box-shadow: 0 18px 45px rgba(74,38,52,.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .envelope::before,
+    .envelope::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .envelope::before {
+      clip-path: polygon(0 0, 50% 55%, 100% 0);
+      background: #f4ded8;
+      border-bottom: 2px solid #e4bec2;
+    }
+
+    .envelope::after {
+      clip-path: polygon(0 100%, 50% 42%, 100% 100%);
+      background: #fbf3ec;
+    }
+
+    .seal {
+      z-index: 3;
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      margin-top: 78px;
+      background: var(--rose);
+      color: white;
+      font-size: 42px;
+      border: 6px solid #d89aa7;
+      box-shadow: 0 5px 15px rgba(74,38,52,.22);
+    }
+
+    .cover-title {
+      position: absolute;
+      z-index: 4;
+      top: 18%;
+      text-align: center;
+      width: 76%;
+    }
+
+    .cover-title p {
+      margin: 0 0 10px;
+      color: #80505e;
+      letter-spacing: 4px;
+      font-size: 15px;
+      text-transform: uppercase;
+    }
+
+    .cover-title h1 {
+      margin: 0;
+      color: var(--ink);
+      font-size: 46px;
+      line-height: 1.08;
+      font-style: italic;
+      font-weight: normal;
+    }
+
+    .milestone {
+      position: absolute;
+      z-index: 4;
+      bottom: 9%;
+      text-align: center;
+      color: #80505e;
+    }
+
+    .milestone strong {
+      display: block;
+      color: var(--rose);
+      font-size: 31px;
+      font-style: italic;
+      font-weight: normal;
+    }
+
+    .open-hint {
+      position: absolute;
+      z-index: 6;
+      left: 50%;
+      bottom: 3.2%;
+      transform: translateX(-50%);
+      color: #80505e;
+      font-family: Georgia, serif;
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: .85;
+      transition: opacity .5s ease;
+    }
+
+    .cover {
+      cursor: pointer;
+      perspective: 1400px;
+    }
+
+    .cover .envelope {
+      transition: transform 1.1s cubic-bezier(.2,.75,.25,1), opacity .8s ease;
+      transform-origin: center bottom;
+    }
+
+    .cover .envelope::before {
+      z-index: 2;
+      transform-origin: top center;
+      transition: transform 1s cubic-bezier(.2,.75,.25,1);
+    }
+
+    .cover .seal,
+    .cover-title,
+    .milestone {
+      transition: opacity .55s ease, transform .8s ease;
+    }
+
+    .cover.open .envelope::before {
+      transform: rotateX(180deg) translateY(-2px);
+    }
+
+    .cover.open .seal {
+      opacity: 0;
+      transform: translateY(25px) scale(.55);
+    }
+
+    .cover.open .cover-title {
+      opacity: 0;
+      transform: translateY(-30px);
+    }
+
+    .cover.open .milestone {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .cover.open .envelope {
+      transform: translateY(-12%) scale(.78);
+      opacity: .18;
+    }
+
+    .cover.open .open-hint {
+      opacity: 0;
+    }
+
+    .letter {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: opacity 1s ease, transform 1.1s cubic-bezier(.2,.75,.25,1);
+    }
+
+    .letter.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .letter {
+      padding: 42px 54px 28px;
+    }
+
+    .letter-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #dec2c2;
+      padding-bottom: 14px;
+    }
+
+    .letter-heading h2 {
+      margin: 0;
+      font-size: 29px;
+      font-style: italic;
+      font-weight: normal;
+    }
+
+    .song {
+      width: 240px;
+      padding: 9px 12px;
+      border: 1px solid #dcb8bf;
+      border-radius: 22px;
+      background: rgba(255,255,255,.74);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .song strong {
+      display: block;
+      color: var(--rose);
+      font-size: 14px;
+    }
+
+    .letter-body {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 28px;
+      margin-top: 20px;
+    }
+
+    .photo-wrap {
+      position: relative;
+      height: 330px;
+    }
+
+    .photo-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 8px -8px -8px 8px;
+      background: #ecd7d2;
+      transform: rotate(2deg);
+      border: 1px solid #dfbfbd;
+    }
+
+    .photo-wrap img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 37%;
+      border: 8px solid white;
+      box-shadow: 0 8px 20px rgba(74,38,52,.16);
+      transform: rotate(-1deg);
+    }
+
+    .letter-copy {
+      font-size: 15.2px;
+      line-height: 1.42;
+    }
+
+    .letter-copy p { margin: 0 0 11px; }
+
+    .letter-copy .opening {
+      color: var(--rose);
+      font-size: 18px;
+      font-weight: bold;
+      letter-spacing: .2px;
+    }
+
+    .signature {
+      margin-top: 7px;
+      color: var(--rose);
+      font-size: 19px;
+      font-style: italic;
+      text-align: right;
+    }
+
+    .garden {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 245px;
+      overflow: hidden;
+      background: linear-gradient(to bottom, transparent 0 22%, #e9d2cc 22% 100%);
+    }
+
+    .garden::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 85px;
+      background:
+        radial-gradient(ellipse at 10% 100%, #9e6e78 0 8px, transparent 9px),
+        radial-gradient(ellipse at 18% 100%, #d59aa3 0 10px, transparent 11px),
+        radial-gradient(ellipse at 28% 100%, #b97989 0 9px, transparent 10px),
+        radial-gradient(ellipse at 72% 100%, #d59aa3 0 10px, transparent 11px),
+        radial-gradient(ellipse at 82% 100%, #9e6e78 0 8px, transparent 9px),
+        radial-gradient(ellipse at 92% 100%, #b97989 0 10px, transparent 11px);
+      background-size: 100% 100%;
+    }
+
+    .stem {
+      position: absolute;
+      bottom: 55px;
+      width: 3px;
+      height: 145px;
+      background: #7a9a72;
+      transform-origin: bottom;
+    }
+
+    .stem.s1 { left: 12%; height: 120px; transform: rotate(-8deg); }
+    .stem.s2 { left: 20%; height: 155px; transform: rotate(-4deg); }
+    .stem.s3 { left: 30%; height: 132px; transform: rotate(3deg); }
+    .stem.s4 { left: 70%; height: 150px; transform: rotate(4deg); }
+    .stem.s5 { left: 79%; height: 125px; transform: rotate(7deg); }
+    .stem.s6 { left: 88%; height: 145px; transform: rotate(9deg); }
+
+    .stem::before,
+    .stem::after {
+      content: "";
+      position: absolute;
+      width: 24px;
+      height: 12px;
+      border-radius: 100% 0;
+      background: #91aa84;
+    }
+
+    .stem::before { left: -22px; top: 70px; transform: rotate(25deg); }
+    .stem::after { right: -22px; top: 95px; transform: rotate(-155deg); }
+
+    .flower {
+      position: absolute;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, #fff 0 5px, transparent 6px),
+        radial-gradient(circle at 50% 12%, #e5a2ac 0 13px, transparent 14px),
+        radial-gradient(circle at 88% 50%, #e5a2ac 0 13px, transparent 14px),
+        radial-gradient(circle at 50% 88%, #e5a2ac 0 13px, transparent 14px),
+        radial-gradient(circle at 12% 50%, #e5a2ac 0 13px, transparent 14px);
+    }
+
+    .f1 { left: calc(12% - 20px); bottom: 162px; }
+    .f2 { left: calc(20% - 21px); bottom: 196px; background-color: #f2d2d4; }
+    .f3 { left: calc(30% - 20px); bottom: 174px; }
+    .f4 { left: calc(70% - 20px); bottom: 190px; }
+    .f5 { left: calc(79% - 20px); bottom: 166px; }
+    .f6 { left: calc(88% - 20px); bottom: 184px; }
+
+    .bouquet {
+      position: absolute;
+      z-index: 3;
+      left: 50%;
+      bottom: 38px;
+      width: 430px;
+      height: 170px;
+      transform: translateX(-50%);
+      display: grid;
+      place-items: center;
+      filter: drop-shadow(0 8px 8px rgba(74,38,52,.12));
+    }
+
+    .bouquet .heart {
+      color: #9e465f;
+      font-family: "Brush Script MT", "Segoe Script", cursive;
+      font-size: 58px;
+      line-height: .82;
+      text-align: center;
+      transform: rotate(-2deg);
+      text-shadow: 0 2px 0 white;
+    }
+
+    .bouquet .heart span {
+      display: block;
+      font-size: 24px;
+      color: #7e5963;
+      letter-spacing: 8px;
+      margin-top: 10px;
+    }
+
+    .garden-emoji {
+      position: absolute;
+      z-index: 4;
+      bottom: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 17px;
+      white-space: nowrap;
+    }
+
+    .garden-page {
+      background:
+        radial-gradient(circle at 50% 76%, rgba(255,255,255,.78) 0 8%, transparent 28%),
+        linear-gradient(to bottom, #bcd7d0 0 34%, #7f9d79 34% 68%, #456b4d 68% 100%);
+      overflow: hidden;
+    }
+
+    .garden-page::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 8% 52%, #6e8e65 0 4%, transparent 4.2%),
+        radial-gradient(ellipse at 92% 50%, #6e8e65 0 5%, transparent 5.2%),
+        radial-gradient(ellipse at 15% 66%, #91ad7f 0 7%, transparent 7.2%),
+        radial-gradient(ellipse at 85% 68%, #91ad7f 0 8%, transparent 8.2%);
+      opacity: .85;
+    }
+
+    .garden-page-title {
+      position: relative;
+      z-index: 5;
+      margin: 34px auto 0;
+      width: 76%;
+      text-align: center;
+      color: #fff;
+      text-shadow: 0 3px 12px rgba(45,73,48,.34);
+    }
+
+    .garden-page-title h2 {
+      margin: 0;
+      font-size: 48px;
+      font-weight: normal;
+      font-style: italic;
+    }
+
+    .garden-page-title p {
+      margin: 8px 0 0;
+      letter-spacing: 4px;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    .song-player {
+      position: relative;
+      z-index: 8;
+      width: 330px;
+      margin: 18px auto 0;
+      border-radius: 14px;
+      box-shadow: 0 10px 28px rgba(45,73,48,.22);
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .song-player iframe {
+      display: block;
+      width: 100%;
+      height: 152px;
+      border: 0;
+    }
+
+    .mega-bouquet {
+      position: absolute;
+      z-index: 4;
+      left: 50%;
+      bottom: 175px;
+      width: 610px;
+      height: 420px;
+      transform: translateX(-50%);
+      border-radius: 48% 48% 18% 18%;
+      background:
+        radial-gradient(circle at 50% 45%, #fff5f3 0 7%, transparent 7.5%),
+        radial-gradient(circle at 50% 45%, #dc8d9d 0 13%, transparent 13.5%),
+        radial-gradient(circle at 30% 48%, #f0b3bd 0 12%, transparent 12.5%),
+        radial-gradient(circle at 70% 48%, #f0b3bd 0 12%, transparent 12.5%),
+        radial-gradient(circle at 41% 27%, #df9dac 0 14%, transparent 14.5%),
+        radial-gradient(circle at 60% 27%, #df9dac 0 14%, transparent 14.5%),
+        radial-gradient(circle at 22% 70%, #f7c8c7 0 14%, transparent 14.5%),
+        radial-gradient(circle at 78% 70%, #f7c8c7 0 14%, transparent 14.5%),
+        radial-gradient(circle at 50% 78%, #c76882 0 15%, transparent 15.5%);
+      filter: drop-shadow(0 18px 20px rgba(45,73,48,.22));
+    }
+
+    .mega-bouquet::before,
+    .mega-bouquet::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      bottom: 4px;
+      width: 230px;
+      height: 250px;
+      background:
+        repeating-linear-gradient(128deg, transparent 0 24px, rgba(255,255,255,.18) 25px 27px),
+        linear-gradient(145deg, #fff1e7, #e6b8c1);
+    }
+
+    .mega-bouquet::before {
+      left: 92px;
+      clip-path: polygon(0 100%, 42% 0, 100% 100%);
+      transform: rotate(-8deg);
+    }
+
+    .mega-bouquet::after {
+      right: 92px;
+      clip-path: polygon(0 100%, 58% 0, 100% 100%);
+      transform: rotate(8deg);
+    }
+
+    .mega-love {
+      position: absolute;
+      z-index: 7;
+      left: 50%;
+      top: 44%;
+      width: 80%;
+      transform: translate(-50%, -50%) rotate(-2deg);
+      color: #943f57;
+      font-family: "Brush Script MT", "Segoe Script", cursive;
+      font-size: 84px;
+      line-height: .82;
+      text-align: center;
+      text-shadow: 0 3px 0 #fff;
+    }
+
+    .mega-love small {
+      display: block;
+      margin-top: 18px;
+      color: #fff;
+      font-family: Georgia, serif;
+      font-size: 18px;
+      letter-spacing: 5px;
+      text-shadow: 0 2px 6px #943f57;
+    }
+
+    .garden-floor {
+      position: absolute;
+      z-index: 2;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 330px;
+      background:
+        radial-gradient(ellipse at 8% 90%, #f5b1ba 0 14px, transparent 15px),
+        radial-gradient(ellipse at 14% 82%, #fff 0 13px, transparent 14px),
+        radial-gradient(ellipse at 22% 93%, #d88c9b 0 16px, transparent 17px),
+        radial-gradient(ellipse at 31% 84%, #f2d2d4 0 14px, transparent 15px),
+        radial-gradient(ellipse at 69% 86%, #f2d2d4 0 14px, transparent 15px),
+        radial-gradient(ellipse at 78% 93%, #d88c9b 0 16px, transparent 17px),
+        radial-gradient(ellipse at 86% 82%, #fff 0 13px, transparent 14px),
+        radial-gradient(ellipse at 92% 90%, #f5b1ba 0 14px, transparent 15px),
+        linear-gradient(to bottom, #66885d 0, #456b4d 100%);
+    }
+
+    .garden-floor::before {
+      content: "🌷  🌸  🌼  🌷  🌸  🌼  🌷  🌸  🌼";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 70px;
+      text-align: center;
+      font-size: 34px;
+      letter-spacing: 22px;
+      white-space: nowrap;
+    }
+
+    .garden-signoff {
+      position: absolute;
+      z-index: 8;
+      left: 0;
+      right: 0;
+      bottom: 24px;
+      text-align: center;
+      color: white;
+      font-size: 25px;
+      font-style: italic;
+      text-shadow: 0 2px 8px rgba(45,73,48,.6);
+    }
+
+    .love-character {
+      position: absolute;
+      z-index: 9;
+      width: 118px;
+      height: 176px;
+      bottom: 52px;
+      text-align: center;
+      animation: characterFloat 3.2s ease-in-out infinite;
+    }
+
+    .love-character.work { left: 5.5%; }
+    .love-character.cutie { right: 5.5%; animation-delay: -.8s; }
+    .love-character.baby {
+      left: 50%;
+      bottom: 34px;
+      width: 98px;
+      height: 132px;
+      transform: translateX(-50%);
+      animation: babyReach 3.6s ease-in-out infinite;
+    }
+
+    .character-label {
+      position: absolute;
+      left: 50%;
+      bottom: -24px;
+      width: 150px;
+      transform: translateX(-50%);
+      color: white;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 6px rgba(45,73,48,.75);
+      white-space: nowrap;
+    }
+
+    .person-head {
+      position: relative;
+      z-index: 3;
+      width: 70px;
+      height: 70px;
+      margin: 0 auto;
+      border-radius: 50%;
+      background: #efbd91;
+      border: 3px solid rgba(255,255,255,.75);
+      box-shadow: 0 5px 12px rgba(74,38,52,.18);
+    }
+
+    .person-head::before {
+      content: "";
+      position: absolute;
+      left: 9px;
+      top: -10px;
+      width: 52px;
+      height: 27px;
+      border-radius: 50% 50% 35% 35%;
+      background: #4a3040;
+    }
+
+    .eyes {
+      position: absolute;
+      left: 18px;
+      top: 34px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4a3040;
+      box-shadow: 27px 0 #4a3040;
+    }
+
+    .smile {
+      position: absolute;
+      left: 27px;
+      top: 48px;
+      width: 17px;
+      height: 9px;
+      border-bottom: 3px solid #a24f62;
+      border-radius: 50%;
+    }
+
+    .cheeks {
+      position: absolute;
+      left: 7px;
+      top: 43px;
+      width: 12px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(238,143,156,.65);
+      box-shadow: 42px 0 rgba(238,143,156,.65);
+    }
+
+    .person-body {
+      position: relative;
+      z-index: 2;
+      width: 86px;
+      height: 86px;
+      margin: -7px auto 0;
+      border-radius: 40px 40px 20px 20px;
+      background: #a84f67;
+      border: 3px solid rgba(255,255,255,.65);
+    }
+
+    .work .person-body {
+      background: #668aa0;
+    }
+
+    .work .person-head::before {
+      width: 57px;
+      height: 20px;
+      left: 6px;
+      top: -7px;
+      border-radius: 7px 7px 20px 20px;
+      background: #3f4651;
+    }
+
+    .cutie .person-head::before {
+      left: -2px;
+      top: -15px;
+      width: 74px;
+      height: 38px;
+      border-radius: 50% 50% 25% 25%;
+      background: #6b4a42;
+    }
+
+    .cutie .person-body {
+      background: #e48fa1;
+    }
+
+    .cutie .character-heart {
+      position: absolute;
+      z-index: 5;
+      right: 10px;
+      top: 58px;
+      color: #fff;
+      font-size: 24px;
+      animation: heartBeat 1.2s ease-in-out infinite;
+    }
+
+    .laptop {
+      position: absolute;
+      z-index: 5;
+      left: 50%;
+      bottom: 26px;
+      width: 92px;
+      height: 58px;
+      transform: translateX(-50%);
+      border-radius: 8px;
+      background: #dce2e5;
+      border: 4px solid #5d6670;
+      box-shadow: 0 7px 10px rgba(45,73,48,.25);
+    }
+
+    .laptop::after {
+      content: "DREAM";
+      position: absolute;
+      left: 50%;
+      top: 18px;
+      transform: translateX(-50%);
+      color: #6d7e88;
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+
+    .baby-head {
+      position: relative;
+      z-index: 4;
+      width: 58px;
+      height: 58px;
+      margin: 0 auto;
+      border-radius: 50%;
+      background: #edbd92;
+      border: 3px solid white;
+    }
+
+    .baby-head::before {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: -8px;
+      width: 42px;
+      height: 20px;
+      border-radius: 50%;
+      background: #7a594b;
+    }
+
+    .baby-body {
+      width: 72px;
+      height: 66px;
+      margin: -5px auto 0;
+      border-radius: 34px 34px 24px 24px;
+      background: #f1cf77;
+      border: 3px solid white;
+    }
+
+    .baby-arm {
+      position: absolute;
+      z-index: 5;
+      left: 14px;
+      top: 66px;
+      width: 40px;
+      height: 14px;
+      border-radius: 20px;
+      background: #edbd92;
+      transform: rotate(-38deg);
+      transform-origin: right;
+      animation: babyArm 3.6s ease-in-out infinite;
+    }
+
+    .baby-arm.right {
+      left: auto;
+      right: 14px;
+      transform: rotate(38deg);
+      transform-origin: left;
+      animation-delay: -.2s;
+    }
+
+    .star-path {
+      position: absolute;
+      z-index: 10;
+      left: 50%;
+      bottom: 146px;
+      width: 220px;
+      height: 260px;
+      transform: translateX(-50%);
+      pointer-events: none;
+      text-align: center;
+    }
+
+    .star-path span {
+      position: absolute;
+      color: #fff3a6;
+      text-shadow: 0 2px 8px #e6b8c1;
+      animation: twinkle 2s ease-in-out infinite;
+    }
+
+    .star-path .star1 { left: 10%; top: 54%; font-size: 20px; }
+    .star-path .star2 { left: 44%; top: 20%; font-size: 31px; animation-delay: -.7s; }
+    .star-path .star3 { right: 8%; top: 42%; font-size: 23px; animation-delay: -1.2s; }
+    .star-path .dream {
+      top: -5px;
+      left: 50%;
+      width: 200px;
+      transform: translateX(-50%);
+      color: white;
+      font-family: Georgia, serif;
+      font-size: 20px;
+      font-style: italic;
+      text-shadow: 0 2px 8px rgba(45,73,48,.8);
+    }
+
+    @keyframes characterFloat {
+      0%, 100% { transform: translateY(0) rotate(-1deg); }
+      50% { transform: translateY(-10px) rotate(1deg); }
+    }
+
+    @keyframes babyReach {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-18px); }
+    }
+
+    @keyframes babyArm {
+      0%, 100% { transform: rotate(-38deg); }
+      50% { transform: rotate(-58deg); }
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.25); }
+    }
+
+    @keyframes twinkle {
+      0%, 100% { transform: scale(.75) rotate(0); opacity: .65; }
+      50% { transform: scale(1.25) rotate(12deg); opacity: 1; }
+    }
+
+    @media print {
+      @page { size: 8.5in 11in; margin: 0; }
+      body { background: white; }
+      .page {
+        margin: 0;
+        box-shadow: none;
+        page-break-after: always;
+      }
+      .page:last-child { page-break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="page cover" aria-label="Envelope cover" role="button" tabindex="0">
+      <div class="cover-title">
+        <p>For my favorite person</p>
+        <h1>A little envelope<br>full of all my love</h1>
+      </div>
+
+      <div class="envelope">
+        <div class="seal">♥</div>
+      </div>
+
+      <div class="milestone">
+        6 months <strong>+ 14 days</strong>
+      </div>
+      <div class="open-hint">Tap the seal to open my letter ↓</div>
+    </section>
+
+    <section class="page letter" aria-label="Love letter">
+      <div class="letter-heading">
+        <h2>My dearest jaanu,</h2>
+        <div class="song">
+          Our song
+          <strong>“Zehr” — Praagya</strong>
+        </div>
+      </div>
+
+      <div class="letter-body">
+        <div class="photo-wrap">
+          <img src="love-letter-photo.jpg" alt="A favorite photo">
+        </div>
+
+        <div class="letter-copy">
+          <p class="opening">I LOVEEE YOUUUUU SOOOO MUCHHHHHH meriiii jaannnnnnn 🐣❤️</p>
+
+          <p>You care for me and love me in each and every way. You respect me and say I'm pretty even when I don't feel pretty 😭</p>
+
+          <p>I know you are struggling with many things, and I wish I could help youuu. But I swear, I pray for you each and every time. This is the only thing I can do for you.</p>
+
+          <p>I love you so much, jaanu.</p>
+
+          <p>It's just a phrase, but it describes my love:</p>
+
+          <p><em>“If you feel cold, I will knot my arteries to make a sweater for you.”</em></p>
+
+          <p>That's how I feel for you 🫠</p>
+
+          <div class="signature">Forever in love with you 💗</div>
+        </div>
+      </div>
+
+      <div class="garden" aria-label="A love bouquet in a garden">
+        <div class="stem s1"></div><div class="flower f1"></div>
+        <div class="stem s2"></div><div class="flower f2"></div>
+        <div class="stem s3"></div><div class="flower f3"></div>
+        <div class="stem s4"></div><div class="flower f4"></div>
+        <div class="stem s5"></div><div class="flower f5"></div>
+        <div class="stem s6"></div><div class="flower f6"></div>
+
+        <div class="bouquet">
+          <div class="heart">
+            I LOVE YOU
+            <span>••• 🌷 🌸 🌼 •••</span>
+          </div>
+        </div>
+        <div class="garden-emoji">🐣  🩷  YOU + ME  🩷  🐣</div>
+      </div>
+    </section>
+
+    <section class="page garden-page" aria-label="Our song and giant love garden">
+      <div class="garden-page-title">
+        <p>Our song</p>
+        <h2>Where words become flowers</h2>
+      </div>
+
+      <div class="song-player">
+        <iframe
+          src="https://open.spotify.com/embed/track/5RllatX32881vD4af0SgUl?utm_source=generator&theme=0"
+          title="Zehr by Praagya"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="eager">
+        </iframe>
+      </div>
+
+      <div class="garden-floor"></div>
+      <div class="love-character work" aria-label="Hardworking man chasing his dreams">
+        <div class="person-head">
+          <div class="eyes"></div>
+          <div class="smile"></div>
+        </div>
+        <div class="person-body"></div>
+        <div class="laptop"></div>
+        <div class="character-label">THE HARDWORKING DREAMER</div>
+      </div>
+
+      <div class="love-character cutie" aria-label="A cute happy person">
+        <div class="person-head">
+          <div class="eyes"></div>
+          <div class="smile"></div>
+          <div class="cheeks"></div>
+        </div>
+        <div class="person-body"></div>
+        <div class="character-heart">♥</div>
+        <div class="character-label">THE CUTEST HAPPY SOUL</div>
+      </div>
+
+      <div class="star-path" aria-label="A little baby achieving dreams">
+        <span class="dream">Little one, reach every dream ✨</span>
+        <span class="star1">★</span>
+        <span class="star2">★</span>
+        <span class="star3">★</span>
+      </div>
+      <div class="love-character baby" aria-label="Little baby achieving dreams">
+        <div class="baby-arm"></div>
+        <div class="baby-arm right"></div>
+        <div class="baby-head">
+          <div class="eyes"></div>
+          <div class="smile"></div>
+          <div class="cheeks"></div>
+        </div>
+        <div class="baby-body"></div>
+        <div class="character-label">THE LITTLE DREAM ACHIEVER 🐣</div>
+      </div>
+
+      <div class="mega-bouquet">
+        <div class="mega-love">
+          I LOVE YOU
+          <small>6 MONTHS + 14 DAYS 💗</small>
+        </div>
+      </div>
+      <div class="garden-signoff">My love for you grows in every season 🐣❤️</div>
+    </section>
+  </main>
+  <script>
+    const cover = document.querySelector(".cover");
+    const letter = document.querySelector(".letter");
+    let opening = false;
+
+    function openLetter() {
+      if (opening) return;
+      opening = true;
+      cover.classList.add("open");
+      setTimeout(() => {
+        letter.classList.add("revealed");
+        letter.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 950);
+    }
+
+    cover.addEventListener("click", openLetter);
+    cover.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openLetter();
+      }
+    });
+  </script>
+</body>
+</html>
